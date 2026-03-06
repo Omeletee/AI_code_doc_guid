@@ -12,12 +12,14 @@ Check the [Releases](../../releases) page for the latest builds:
 
 ## 🚀 Installation & Deployment
 
-### Option A: Trae IDE (Easiest)
-**Requirements**: None (Uses built-in Python environment).
+### Option A: AI Editors (.skill Import)
+**Compatible with**: Trae, and other editors supporting the `.skill` format.
+**Requirements**: None (Uses built-in environment).
 
 1.  Download `code-doc-guid.skill` from [Releases](../../releases).
-2.  Open Trae IDE -> **Skills Panel** -> **Import Skill**.
-3.  Select the `.skill` file.
+2.  Import into your editor:
+    *   **Trae**: Open **Skills Panel** -> **Import Skill** -> Select file.
+    *   **Others**: Refer to your editor's documentation on importing skills.
 
 ### Option B: Universal CLI (VS Code, Cursor, Terminal)
 **Requirements**: Any Python 3.8+ environment. **Zero external dependencies** (no `pip install` needed).
