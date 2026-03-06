@@ -12,15 +12,31 @@ Check the [Releases](../../releases) page for the latest builds:
 
 ## 🚀 Installation & Deployment
 
-### Option A: Lightweight Skill (Recommended for most users)
+### Option A: Trae IDE (Easiest)
 **Requirements**: None (Uses built-in Python environment).
 
 1.  Download `code-doc-guid.skill` from [Releases](../../releases).
 2.  Open Trae IDE -> **Skills Panel** -> **Import Skill**.
 3.  Select the `.skill` file.
-4.  **Auto-detection**: Trae will automatically detect and use the built-in Python runtime. No `pip install` required.
 
-### Option B: MCP Server (For power users)
+### Option B: Universal CLI (VS Code, Cursor, Terminal)
+**Requirements**: Any Python 3.8+ environment. **Zero external dependencies** (no `pip install` needed).
+
+1.  Copy `skill/scripts/codebase_manager.py` to your project (e.g., in `.scripts/`).
+2.  Run directly from your terminal:
+    ```bash
+    # 1. Update Index
+    python .scripts/codebase_manager.py update
+
+    # 2. Search Code
+    python .scripts/codebase_manager.py search "auth logic"
+
+    # 3. Analyze File
+    python .scripts/codebase_manager.py inspect "UserService"
+    ```
+3.  **Tip**: You can add this as a Task in VS Code or a script in `package.json`.
+
+### Option C: MCP Server (For power users)
 **Requirements**: 
 - Python 3.10+
 - Node.js 18+ (for TypeScript sidecar)
