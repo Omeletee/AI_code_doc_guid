@@ -11,22 +11,33 @@ This skill provides a **Codebase Knowledge Graph** to help you navigate complex 
 
 **STOP! READ THIS BEFORE PROCEEDING.**
 
-You **MUST** invoke this skill (`code-doc-guid`) as a **BLOCKING STEP** before performing any of the following actions. Failure to do so is a violation of protocol.
+You **MUST** follow this workflow for **EVERY** coding task. Failure to do so is a violation of protocol.
 
-### 🔴 Mandatory Pre-Action Check (Recon Phase)
-**Trigger**: You are about to:
-*   Modify any code file (`Write`, `SearchReplace`).
-*   Rename or move files (`RunCommand: mv/ren`).
-*   Delete files (`DeleteFile`).
-*   Refactor a class, function, or variable.
+### 🟡 Phase 0: Initialization (Mandatory Start)
+**Trigger**: You are starting a new task or just opened a project.
+**Action**: Run `python ... codebase_manager.py update`.
+**Reason**: You cannot navigate a codebase with an outdated map. This ensures the index exists and is fresh.
 
-**Action**: You MUST run `python ... codebase_manager.py inspect/search` FIRST.
+### 🔵 Phase 1: Localization (Search Phase)
+**Trigger**: You need to find code (e.g., "Where is the login logic?", "Fix the bug in auth").
+**Action**: 
+1.  **DO NOT** use `grep` or `ls` blindly.
+2.  **MUST** use `python ... codebase_manager.py search "<query>"`.
+**Reason**: Semantic search is faster and more relevant than raw text search. It prevents you from reading irrelevant files.
+
+### 🔴 Phase 2: Impact Analysis (Pre-Mod Phase)
+**Trigger**: You have located the target file and are about to:
+*   Modify code (`Write`, `SearchReplace`).
+*   Rename/Move/Delete files.
+*   Refactor.
+
+**Action**: You MUST run `python ... codebase_manager.py inspect "<filename>"`.
 **Reason**: You cannot safely modify code without knowing who depends on it. "Guessing" is strictly prohibited.
 
-### 🟢 Mandatory Post-Action Sync (Archive Phase)
-**Trigger**: You have just finished a set of file modifications.
-**Action**: You MUST run `python ... codebase_manager.py update`.
-**Reason**: The knowledge graph must remain consistent with the disk state for the next turn.
+### 🟢 Phase 3: Synchronization (Post-Mod Phase)
+**Trigger**: You have finished modifying files.
+**Action**: Run `python ... codebase_manager.py update`.
+**Reason**: Keep the map consistent for the next turn.
 
 ---
 
