@@ -21,7 +21,7 @@
 本工具通过 `scripts/codebase_manager.py` 脚本执行。
 
 ### 1. 初始化/更新索引 (`update`)
-在开始工作前，或修改代码后，务必运行此命令。它会扫描项目并更新 SQLite 数据库。
+在开始工作前，或修改代码后，务必运行此命令。它会扫描项目并更新本地 SQLite 数据库（默认存储在 `.trae/codebase.db`）。
 
 ```bash
 python scripts/codebase_manager.py update
@@ -97,18 +97,10 @@ python scripts/codebase_manager.py graph
 1.  **构建图**: 从数据库加载 Nodes 和 Edges。
 2.  **检测循环依赖 (SCC)**: 使用 **Tarjan 算法** 识别强连通分量 (SCC)。循环依赖的文件被视为同一个“超级节点”。
 3.  **拓扑排序**: 对 SCC 图进行拓扑排序，计算每个文件的 `layer` 值。
-    *   Layer 0: 无依赖的基础文件。
-    *   Layer N: 依赖链顶端的业务文件。
-
-### 3. 已知局限与边界
-1.  **精度有限**: JS/TS 解析基于正则，无法处理动态 `import()` 或复杂的重导出语法。
-2.  **符号粒度**: 目前只索引顶层类和函数，不包含局部变量。
-3.  **环境依赖**: 依赖 Python 3.8+ 标准库，无需 `pip install`，但不支持 C 扩展加速。
+    *   **`search_index` (FTS5)**: 虚拟表，用于全文检索。
+    *   自动索引文件路径、符号名和 Docstring，支持自然语言查询。
 
 ## 🚀 改进方向
 -   优化正则解析或实现简易状态机解析，提升非 Python 语言的解析准确度（保持零依赖）。
 -   支持 `.gitignore` 规则，动态过滤构建产物。
 -   集成 Git Diff，实现“改动感知”的智能增量分析。
-
----
-*Powered by AI*

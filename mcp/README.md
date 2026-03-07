@@ -55,36 +55,48 @@ graph TD
 -   Windows/macOS/Linux
 
 ### 2. 启动服务
-项目根目录下提供了 Windows 启动脚本：
 
-```powershell
-& ".\start.bat"
+**推荐：使用一键安装脚本**
+
+```bash
+python install.py
 ```
+*此脚本会自动创建 Python 虚拟环境，安装所有依赖 (pip & npm)，并在最后输出你需要复制的 Trae 配置 JSON。*
 
-或者手动启动：
+**或者手动安装：**
 
 ```bash
 # 1. 安装 Python 依赖
 pip install -r requirements.txt
 
 # 2. 安装 Sidecar 依赖
-cd src/sidecar
-npm install
-cd ../..
+cd src/sidecar && npm install && cd ../..
 
 # 3. 启动 Server
 python src/main.py
 ```
 
-### 3. 在 Trae 中配置
-在 Trae 的 MCP 设置中添加：
+### 3. 配置示例 (Trae / Claude Desktop)
 
+**Windows**:
 ```json
 {
   "mcpServers": {
     "code-graph": {
       "command": "python",
-      "args": ["/absolute/path/to/code-graph-mcp/src/main.py"]
+      "args": ["C:/path/to/code-graph-mcp/src/main.py"]
+    }
+  }
+}
+```
+
+**macOS/Linux**:
+```json
+{
+  "mcpServers": {
+    "code-graph": {
+      "command": "python3",
+      "args": ["/path/to/code-graph-mcp/src/main.py"]
     }
   }
 }
